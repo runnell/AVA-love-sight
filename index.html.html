@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Sweets ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+  background: linear-gradient(135deg, #ff0000, #ff7eb3);
+  font-family: Comic Sans MS, cursive;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
+
+.hidden { display:none; }
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+input {
+  padding: 10px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+}
+
+.letter {
+  position: fixed;
+  top: 0;
+  font-size: 30px;
+  animation: fall 4s linear;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}
+
+.cry {
+  font-size: 80px;
+  animation: shake 0.4s infinite;
+}
+
+@keyframes shake {
+  0% {transform: rotate(0deg);}
+  50% {transform: rotate(10deg);}
+  100% {transform: rotate(-10deg);}
+}
+
+#countdown {
+  font-size: 40px;
+  font-weight: bold;
+}
+
+#letterBox {
+  font-size: 22px;
+  max-width: 700px;
+  margin: auto;
+  padding: 20px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 20px;
+}
+
+#cursor {
+  font-weight: bold;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="passScreen">
+<h1>Hi Sweets / Ava 💕</h1>
+<p>Enter the password 😏</p>
+<p>Hint: Our anniversary (DD/MM/YY)</p>
+<input id="passInput" placeholder="17/10/25">
+<button onclick="checkPass()">Unlock ❤️</button>
+<p id="passMsg"></p>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="hidden">
+<h2>Game 1: Quiz about RUNNELL 😎</h2>
+
+<p>1) What is my favourite food?</p>
+<button onclick="wrong()">Pizza</button>
+<button onclick="right()">Granola</button>
+
+<p>2) What is my favourite colour?</p>
+<button onclick="right()">Red</button>
+<button onclick="wrong()">Blue</button>
+
+<p>3) What do I love most about you?</p>
+<button onclick="right()">Your dimples, eyes & smile</button>
+<button onclick="wrong()">Your shoes</button>
+
+<p id="quizMsg"></p>
+<button onclick="startGame2()">Next Game 💘</button>
+</div>
+
+<!-- GAME 2 LETTER CATCH -->
+<div id="game2" class="hidden">
+<h2>Game 2: Catch my name letters!</h2>
+<p>Click the falling letters!</p>
+<p id="score">Score: 0</p>
+</div>
+
+<!-- FINAL QUESTION -->
+<div id="final" class="hidden">
+<h1>Will you be my Valentine, Sweets? 🥺</h1>
+<div class="cry">😭</div>
+<button id="yesBtn">YESSS 😍</button>
+<button id="noBtn">Try say no and see 😈</button>
+</div>
+
+<script>
+// PASSWORD
+const password = "17/10/25";
+
+function checkPass() {
+  const input = document.getElementById("passInput").value;
+  if(input === password){
+    document.getElementById("passScreen").style.display="none";
+    document.getElementById("quiz").classList.remove("hidden");
+  } else {
+    document.getElementById("passMsg").innerText="Wrong! You forgot our anniversary 😭";
+  }
+}
+
+// QUIZ
+function right(){
+  document.getElementById("quizMsg").innerText="Correct! You know me too well 😏";
+}
+function wrong(){
+  document.getElementById("quizMsg").innerText="Wrong! Fake girlfriend detected 😂";
+}
+
+// GAME 2
+let nameLetters = "RUNNELLJOSHUAJUNIORCHATAIKA";
+let score = 0;
+
+function startGame2(){
+  document.getElementById("quiz").style.display="none";
+  document.getElementById("game2").classList.remove("hidden");
+  setInterval(dropLetter, 600);
+}
+
+function dropLetter(){
+  const l = document.createElement("div");
+  l.className="letter";
+  l.innerText = nameLetters[Math.floor(Math.random()*nameLetters.length)];
+  l.style.left = Math.random()*90+"vw";
+  document.body.appendChild(l);
+
+  l.onclick = () => {
+    score++;
+    document.getElementById("score").innerText="Score: "+score;
+    l.remove();
+    if(score > 20){
+      document.getElementById("game2").style.display="none";
+      document.getElementById("final").classList.remove("hidden");
+    }
+  };
+
+  setTimeout(()=>l.remove(),4000);
+}
+
+// LOVE LETTER
+const loveLetter = `
+Dear Sweets,
+
+I don’t even know how to explain how much you mean to me.
+Your dimples, your eyes, your smile… they literally make my day.
+You make everything feel better, funnier, and brighter.
+
+I will always love you. Always.
+
+— Runell
+`;
+
+let i = 0;
+
+function typeLetter(){
+  document.body.innerHTML = `
+    <h1>For Sweets ❤️</h1>
+    <div id="letterBox"><span id="letterText"></span><span id="cursor">|</span></div>
+  `;
+
+  const interval = setInterval(()=>{
+    document.getElementById("letterText").innerHTML += loveLetter[i];
+    i++;
+    if(i >= loveLetter.length){
+      clearInterval(interval);
+      setTimeout(showCountdown, 2000);
+    }
+  }, 50);
+}
+
+// COUNTDOWN
+function showCountdown(){
+  document.body.innerHTML = `
+    <h1>Our story in 60 seconds 🥺</h1>
+    <div id="countdown">3</div>
+  `;
+
+  let c = 3;
+  const timer = setInterval(()=>{
+    c--;
+    document.getElementById("countdown").innerText = c;
+    if(c === 0){
+      clearInterval(timer);
+      showLoveEnding();
+    }
+  },1000);
+}
+
+// FINAL VIDEO
+function showLoveEnding(){
+  document.body.innerHTML = `
+  <h1>I will always love you, sweets ❤️</h1>
+  <h2>You are officially my Valentine 😎</h2>
+  <p>Your dimples, eyes, and smile own my heart.</p>
+
+  <h3>Our story in 60 seconds 💞</h3>
+
+  <video width="90%" controls autoplay>
+    <source src="us.mp4" type="video/mp4">
+  </video>
+
+  <p>Forever us 🥺❤️</p>
+  `;
+}
+
+// YES BUTTON
+document.getElementById("yesBtn").onclick = typeLetter;
+
+// NO BUTTON TROLL
+let noCount = 0;
+const noBtn = document.getElementById("noBtn");
+noBtn.onclick = () => {
+  noCount++;
+  if(noCount === 1){
+    noBtn.innerText = "Try again 😏";
+  }
+  else if(noCount === 2){
+    noBtn.innerText = "I guess u picking YES 😈";
+  }
+  else {
+    typeLetter();
+  }
+};
+</script>
+
+</body>
+</html>
